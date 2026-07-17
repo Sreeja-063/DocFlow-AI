@@ -5,3 +5,8 @@ echo "*.key" >> .gitignore
 echo "*.pem" >> .gitignore
 echo "docflow.db" >> .gitignore.env
 *.db
+.env
+.env.*
+*.db
+__pycache__/
+venv/

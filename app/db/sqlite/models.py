@@ -54,3 +54,26 @@ class Section(Base):
         Index("idx_version_parent_order", "version_id", "parent_id", "order_index"),
         Index("idx_version_hash", "version_id", "content_hash"),
     )
+# Add to models.py
+class Selection(Base):
+    __tablename__ = "selections"
+    
+    id = Column(Integer, primary_key=True)
+    name = Column(String(255), nullable=False)
+    document_id = Column(Integer, ForeignKey("documents.id"), nullable=False)
+    version_id = Column(Integer, ForeignKey("versions.id"), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    
+    document = relationship("Document")
+    version = relationship("Version")
+    section_links = relationship("SelectionSection", back_populates="selection", cascade="all, delete-orphan")
+
+class SelectionSection(Base):
+    __tablename__ = "selection_sections"
+    
+    id = Column(Integer, primary_key=True)
+    selection_id = Column(Integer, ForeignKey("selections.id"), nullable=False)
+    section_id = Column(Integer, ForeignKey("sections.id"), nullable=False)
+    
+    selection = relationship("Selection", back_populates="section_links")
+    section = relationship("Section")

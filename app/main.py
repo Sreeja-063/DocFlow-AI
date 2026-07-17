@@ -1,14 +1,26 @@
 from fastapi import FastAPI
 from app.core.config import settings
-import app.api.documents as documents  # <-- CHANGED TO ABSOLUTE IMPORT
+from fastapi.middleware.cors import CORSMiddleware
+from app.api import documents, selections, testcases  # Import all routers
 
 app = FastAPI(
-    title=settings.APP_NAME,
+    title="DOCFLOW-AI",
     version=settings.APP_VERSION
 )
 
-# Include Routers
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins (for development only)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Include all routers
 app.include_router(documents.router)
+app.include_router(selections.router)
+app.include_router(testcases.router)
 
 @app.get("/")
 async def root():
