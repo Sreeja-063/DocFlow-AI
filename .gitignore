@@ -1,0 +1,6 @@
+# Create .gitignore
+echo ".env" >> .gitignore
+echo ".env.*" >> .gitignore
+echo "*.key" >> .gitignore
+echo "*.pem" >> .gitignore
+echo "docflow.db" >> .gitignore
